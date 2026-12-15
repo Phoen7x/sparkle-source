@@ -4,6 +4,77 @@
   "subtitle": "Sparkle for Instagram",
   "description": "Unofficial Sparkle for Instagram release source. Not affiliated with Instagram or Meta.",
   "nsfw": false,
-  "apps": [],
+  "apps": [
+    {
+      "name": "Instagram (Sparkle)",
+      "bundleIdentifier": "com.burbn.instagram",
+      "developerName": "efibalogh",
+      "subtitle": "Instagram with Sparkle",
+      "localizedDescription": "Instagram with the Sparkle tweak. Unofficial distribution.",
+      "category": "social",
+      "versions": [
+        {
+          "version": "457.0.0",
+          "buildVersion": "1120547232",
+          "date": "2026-12-15",
+          "localizedDescription": "Instagram v457.0.0",
+          "downloadURL": "https://github.com/Phoen7x/sparkle-source/releases/download/v457.0.0/SparkleIG.ipa",
+          "size": 397780988,
+          "sha256": "6e911fc9cd446f8e88203015bb0554ab05b2f60f76caadb4fc383ac2967e1c68",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "iconURL": "https://raw.githubusercontent.com/Phoen7x/sparkle-source/main/icon.png",
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-appclip-app-identifiers",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.avfoundation.multitasking-camera-access",
+          "com.apple.developer.declared-age-range",
+          "com.apple.developer.icloud-container-environment",
+          "com.apple.developer.icloud-container-identifiers",
+          "com.apple.developer.icloud-services",
+          "com.apple.developer.in-app-payments-delegate",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.networking.HotspotConfiguration",
+          "com.apple.developer.networking.wifi-info",
+          "com.apple.developer.storekit.request-data",
+          "com.apple.developer.ubiquity-container-identifiers",
+          "com.apple.developer.ubiquity-kvstore-identifier",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "Instagram uses this to connect your Apple Music account so you can add music to your content.",
+          "NSBluetoothAlwaysUsageDescription": "This allows your phone to find and connect to the glasses using a Bluetooth connection.",
+          "NSCalendarsUsageDescription": "This will let Instagram sync events to your calendar.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "This will let Instagram sync events to your calendar.",
+          "NSCameraUsageDescription": "Instagram uses your device's camera to do things like help you take photos, record videos and use effects.",
+          "NSContactsUsageDescription": "Instagram will use your contacts to suggest people and things you care about, and offer a better service. Your contacts will be periodically synced and securely stored on Instagram’s servers.",
+          "NSFaceIDUsageDescription": "Enable Face ID for quick and secure authentication on Instagram.",
+          "NSFocusStatusUsageDescription": "This allows Instagram to check to see if you’ve been missing notifications from friends. You can always change this later in settings.",
+          "NSLocalNetworkUsageDescription": "Used to discover and connect to compatible streaming devices on your Wi-Fi network.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Instagram uses this to make some features work, personalize content and help people find places. You can change your preferences at any time in your device settings.",
+          "NSLocationUsageDescription": "Instagram uses this to make some features work, personalize content and help people find places. You can change your preferences at any time in your device settings.",
+          "NSLocationWhenInUseUsageDescription": "Instagram uses this to make some features work, personalize content and help people find places. You can change your preferences at any time in your device settings.",
+          "NSMicrophoneUsageDescription": "Instagram uses your device's microphone to do things like help you record videos and preview audio effects.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you save photos and videos to your Camera Roll.",
+          "NSPhotoLibraryUsageDescription": "Instagram uses access to your camera roll to do things like help you share photos and videos to Instagram, apply effects and suggest photos and videos to share.",
+          "NSSpeechRecognitionUsageDescription": "Instagram uses speech recognition to turn what you say into text, so you can speak a message instead of typing it.",
+          "NSUserTrackingUsageDescription": "This helps Instagram personalize ads we show you."
+        }
+      },
+      "version": "457.0.0",
+      "versionDate": "2026-12-15",
+      "versionDescription": "Instagram v457.0.0",
+      "downloadURL": "https://github.com/Phoen7x/sparkle-source/releases/download/v457.0.0/SparkleIG.ipa",
+      "size": 397780988
+    }
+  ],
   "news": []
 }
