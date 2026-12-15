@@ -1,0 +1,55 @@
+name: Update AltStore source
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release tag (e.g. v457.0.0)
+        required: true
+        type: string
+      asset_name:
+        description: Exact IPA asset filename
+        default: SparkleIG.ipa
+        required: true
+        type: string
+      notes:
+        description: Optional version notes
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: update-sparkle-source
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Inspect and verify public IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          python3 -m py_compile update_source.py
+          python3 update_source.py
+          python3 -m json.tool source.json > /dev/null
+      - name: Commit updated source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add source.json
+          if test -f icon.png; then git add icon.png; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update verified IPA source"
+            git push origin HEAD:main
+          fi
+      - name: Verify public source
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/source.json" -o /tmp/verified-source.json
+          cmp source.json /tmp/verified-source.json
